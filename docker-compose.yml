@@ -1,0 +1,27 @@
+services:
+  # Servicio 1: La Base de Datos
+  postgres_db:
+    image: postgres:15
+    container_name: smarttrack_db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: smarttrack
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+  # Servicio 2: El Automatizador (Limpio de orquestadores)
+  cron_pipeline:
+    build: .
+    container_name: smarttrack_cron
+    restart: always
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
+    depends_on:
+      - postgres_db
+
+volumes:
+  postgres_data:
